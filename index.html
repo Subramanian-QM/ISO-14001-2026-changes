@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ISO 14001:2026 — Complete Revision Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --forest: #1a3d2b;
+    --moss: #2d6a4f;
+    --leaf: #40916c;
+    --sage: #74c69d;
+    --mist: #d8f3dc;
+    --amber: #e07b39;
+    --amber-light: #f4a261;
+    --slate: #1c2b20;
+    --paper: #f7f5f0;
+    --warm-white: #fefdf9;
+    --text: #1a2318;
+    --text-muted: #4a5e50;
+    --rule: #c8dcc8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--warm-white);
+    color: var(--text);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--forest);
+    position: relative;
+    padding: 80px 40px 100px;
+    overflow: hidden;
+    min-height: 420px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse at 80% 20%, rgba(64,145,108,0.25) 0%, transparent 60%),
+      radial-gradient(ellipse at 10% 80%, rgba(116,198,157,0.12) 0%, transparent 50%);
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image: 
+      linear-gradient(rgba(116,198,157,0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(116,198,157,0.07) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(116,198,157,0.18);
+    border: 1px solid rgba(116,198,157,0.35);
+    color: var(--sage);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 2px;
+    margin-bottom: 24px;
+    position: relative;
+    width: fit-content;
+  }
+
+  .badge-dot {
+    width: 6px; height: 6px;
+    background: var(--sage);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 7vw, 88px);
+    font-weight: 900;
+    color: #fff;
+    line-height: 1;
+    position: relative;
+    margin-bottom: 8px;
+  }
+
+  .hero h1 span {
+    color: var(--sage);
+  }
+
+  .hero-subtitle {
+    font-size: 16px;
+    color: rgba(255,255,255,0.6);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    font-weight: 300;
+    position: relative;
+    margin-bottom: 32px;
+  }
+
+  .hero-meta {
+    display: flex;
+    gap: 32px;
+    position: relative;
+  }
+
+  .meta-item {
+    border-left: 2px solid var(--leaf);
+    padding-left: 14px;
+  }
+
+  .meta-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: rgba(255,255,255,0.45);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    display: block;
+  }
+
+  .meta-value {
+    font-size: 15px;
+    color: rgba(255,255,255,0.85);
+    font-weight: 500;
+  }
+
+  /* NAV BAR */
+  .sticky-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--forest);
+    border-bottom: 1px solid rgba(116,198,157,0.2);
+    padding: 0 40px;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .sticky-nav::-webkit-scrollbar { display: none; }
+
+  .nav-item {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    padding: 16px 20px;
+    text-decoration: none;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+  }
+
+  .nav-item:hover {
+    color: var(--sage);
+    border-bottom-color: var(--sage);
+  }
+
+  /* WRAPPER */
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+
+  /* SECTION TITLES */
+  .section-header {
+    padding: 70px 0 40px;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 50px;
+  }
+
+  .section-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--leaf);
+    display: block;
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 700;
+    color: var(--forest);
+    line-height: 1.15;
+  }
+
+  .section-desc {
+    font-size: 16px;
+    color: var(--text-muted);
+    max-width: 640px;
+    margin-top: 16px;
+  }
+
+  /* OVERVIEW CARDS */
+  .overview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+    margin-bottom: 60px;
+  }
+
+  .overview-card {
+    background: var(--warm-white);
+    padding: 32px 28px;
+    transition: background 0.2s;
+  }
+
+  .overview-card:hover { background: var(--mist); }
+
+  .ov-icon {
+    font-size: 28px;
+    margin-bottom: 14px;
+    display: block;
+  }
+
+  .ov-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--forest);
+    margin-bottom: 8px;
+  }
+
+  .ov-text {
+    font-size: 13.5px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  /* CLAUSE CARDS */
+  .clauses-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 60px;
+  }
+
+  @media (max-width: 700px) {
+    .clauses-grid { grid-template-columns: 1fr; }
+    .hero { padding: 60px 24px 80px; }
+    .container { padding: 0 24px; }
+    .hero-meta { flex-direction: column; gap: 16px; }
+    .sticky-nav { padding: 0 24px; }
+  }
+
+  .clause-card {
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    overflow: hidden;
+    transition: box-shadow 0.25s, transform 0.25s;
+    background: var(--warm-white);
+  }
+
+  .clause-card:hover {
+    box-shadow: 0 12px 40px rgba(26,61,43,0.12);
+    transform: translateY(-2px);
+  }
+
+  .clause-header {
+    background: var(--forest);
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .clause-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--sage);
+    background: rgba(116,198,157,0.15);
+    border: 1px solid rgba(116,198,157,0.3);
+    padding: 4px 10px;
+    border-radius: 1px;
+    white-space: nowrap;
+  }
+
+  .clause-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    color: #fff;
+    font-weight: 600;
+  }
+
+  .clause-body {
+    padding: 24px;
+  }
+
+  .change-list {
+    list-style: none;
+    margin-bottom: 18px;
+  }
+
+  .change-list li {
+    font-size: 13.5px;
+    color: var(--text);
+    padding: 6px 0 6px 20px;
+    position: relative;
+    border-bottom: 1px solid rgba(200,220,200,0.4);
+    line-height: 1.55;
+  }
+
+  .change-list li:last-child { border-bottom: none; }
+
+  .change-list li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--leaf);
+    font-size: 12px;
+    top: 8px;
+  }
+
+  .new-tag {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    background: var(--amber);
+    color: #fff;
+    padding: 1px 6px;
+    border-radius: 1px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    vertical-align: middle;
+    margin-left: 6px;
+    font-weight: 500;
+  }
+
+  .action-box {
+    background: var(--mist);
+    border-left: 3px solid var(--leaf);
+    padding: 12px 16px;
+    border-radius: 0 2px 2px 0;
+    margin-top: 4px;
+  }
+
+  .action-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--moss);
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .action-text {
+    font-size: 13px;
+    color: var(--forest);
+    font-weight: 500;
+    line-height: 1.5;
+  }
+
+  /* IMPLEMENTATION SECTION */
+  .impl-section {
+    background: var(--paper);
+    margin: 0 -40px;
+    padding: 70px 40px;
+  }
+
+  .impl-container {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .impl-timeline {
+    position: relative;
+    padding-left: 48px;
+    margin-top: 40px;
+  }
+
+  .impl-timeline::before {
+    content: '';
+    position: absolute;
+    left: 14px;
+    top: 8px;
+    bottom: 8px;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--leaf), var(--sage), var(--mist));
+  }
+
+  .timeline-step {
+    position: relative;
+    margin-bottom: 40px;
+    background: var(--warm-white);
+    border: 1px solid var(--rule);
+    padding: 28px 28px 24px;
+    border-radius: 2px;
+    transition: box-shadow 0.2s;
+  }
+
+  .timeline-step:hover {
+    box-shadow: 0 8px 30px rgba(26,61,43,0.08);
+  }
+
+  .timeline-step::before {
+    content: '';
+    position: absolute;
+    left: -41px;
+    top: 28px;
+    width: 14px;
+    height: 14px;
+    background: var(--forest);
+    border: 2px solid var(--leaf);
+    border-radius: 50%;
+  }
+
+  .step-phase {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--amber);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .step-phase-num {
+    background: var(--amber);
+    color: #fff;
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .step-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--forest);
+    margin-bottom: 10px;
+  }
+
+  .step-desc {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+    line-height: 1.65;
+  }
+
+  .step-tasks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .task-chip {
+    font-size: 12px;
+    background: var(--mist);
+    color: var(--forest);
+    padding: 5px 12px;
+    border-radius: 20px;
+    border: 1px solid rgba(64,145,108,0.25);
+    font-weight: 500;
+  }
+
+  .step-duration {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--text-muted);
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    padding: 4px 10px;
+    border-radius: 1px;
+  }
+
+  /* KEY TOOLS */
+  .tools-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-top: 40px;
+  }
+
+  .tool-card {
+    border: 1px solid var(--rule);
+    padding: 24px 20px;
+    background: var(--warm-white);
+    border-radius: 2px;
+    text-align: center;
+    transition: all 0.2s;
+  }
+
+  .tool-card:hover {
+    border-color: var(--leaf);
+    background: var(--mist);
+  }
+
+  .tool-icon { font-size: 32px; display: block; margin-bottom: 12px; }
+
+  .tool-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--forest);
+    margin-bottom: 6px;
+  }
+
+  .tool-desc {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    line-height: 1.55;
+  }
+
+  /* GAP ANALYSIS */
+  .gap-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 30px;
+    font-size: 13.5px;
+  }
+
+  .gap-table th {
+    background: var(--forest);
+    color: rgba(255,255,255,0.85);
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 14px 18px;
+    text-align: left;
+    font-weight: 400;
+  }
+
+  .gap-table td {
+    padding: 13px 18px;
+    border-bottom: 1px solid var(--rule);
+    color: var(--text);
+    line-height: 1.5;
+    vertical-align: top;
+  }
+
+  .gap-table tr:nth-child(even) td { background: var(--paper); }
+  .gap-table tr:hover td { background: var(--mist); }
+
+  .priority-badge {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    padding: 3px 8px;
+    border-radius: 1px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  .p-high { background: #fee2e2; color: #991b1b; }
+  .p-med  { background: #fef3c7; color: #92400e; }
+  .p-low  { background: var(--mist); color: var(--moss); }
+
+  /* VALUE SECTION */
+  .value-section {
+    background: var(--forest);
+    margin: 0 -40px;
+    padding: 70px 40px;
+    color: #fff;
+  }
+
+  .value-container { max-width: 1100px; margin: 0 auto; }
+
+  .value-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.08);
+    margin-top: 40px;
+  }
+
+  .value-card {
+    background: var(--forest);
+    padding: 32px 24px;
+    transition: background 0.2s;
+  }
+
+  .value-card:hover { background: var(--moss); }
+
+  .value-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    font-weight: 900;
+    color: var(--sage);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .value-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.9);
+    margin-bottom: 6px;
+  }
+
+  .value-text {
+    font-size: 13px;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.6;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--slate);
+    padding: 40px;
+    text-align: center;
+  }
+
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--sage);
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .footer-text {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: rgba(255,255,255,0.35);
+    letter-spacing: 1px;
+  }
+
+  .divider {
+    height: 1px;
+    background: var(--rule);
+    margin: 60px 0;
+  }
+
+  /* PRINT */
+  @media print {
+    .sticky-nav { display: none; }
+    .hero { min-height: auto; padding: 40px; }
+    .clause-card:hover { transform: none; box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-badge"><span class="badge-dot"></span>Standard Update · 2026</div>
+  <h1>ISO 14001<span>:2026</span></h1>
+  <p class="hero-subtitle">Complete Revision & Implementation Guide</p>
+  <div class="hero-meta">
+    <div class="meta-item">
+      <span class="meta-label">Standard</span>
+      <span class="meta-value">Environmental Management Systems</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">Status</span>
+      <span class="meta-value">Official Release — 2026</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">Framework</span>
+      <span class="meta-value">Annex SL (Retained)</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">Curated by</span>
+      <a href="https://www.linkedin.com/in/subramanian-shanmugam-409a4426/" target="_blank" rel="noopener noreferrer"
+         style="color: #74c69d; text-decoration: none; font-size: 15px; font-weight: 500; display: flex; align-items: center; gap: 7px; transition: color 0.2s;"
+         onmouseover="this.style.color='#d8f3dc'" onmouseout="this.style.color='#74c69d'">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="#0A66C2" style="flex-shrink:0; background:#fff; border-radius:3px; padding:1px;"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        Subramanian Shanmugam
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- STICKY NAV -->
+<nav class="sticky-nav">
+  <a class="nav-item" href="#overview">Overview</a>
+  <a class="nav-item" href="#clauses">Clause Changes</a>
+  <a class="nav-item" href="#implementation">Implementation</a>
+  <a class="nav-item" href="#gap">Gap Analysis</a>
+  <a class="nav-item" href="#tools">Tools & Methods</a>
+  <a class="nav-item" href="#value">Business Value</a>
+</nav>
+
+<!-- OVERVIEW -->
+<section id="overview">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">What Changed & Why</span>
+      <h2 class="section-title">A Modernised EMS Standard<br>for a Climate-Challenged World</h2>
+      <p class="section-desc">ISO 14001:2026 reflects growing global priorities — climate resilience, biodiversity protection, and sustainable resource use — while strengthening traceability, accountability and environmental performance across the full lifecycle.</p>
+    </div>
+
+    <div class="overview-grid">
+      <div class="overview-card">
+        <span class="ov-icon">🌍</span>
+        <div class="ov-title">Climate Resilience Focus</div>
+        <p class="ov-text">Climate change, pollution, and biodiversity must now be explicitly addressed in context analysis. Organisations can no longer treat these as peripheral concerns.</p>
+      </div>
+      <div class="overview-card">
+        <span class="ov-icon">♻️</span>
+        <div class="ov-title">Lifecycle Thinking</div>
+        <p class="ov-text">The EMS scope must now reflect a full lifecycle approach — from raw material extraction through to end-of-life disposal — expanding environmental accountability.</p>
+      </div>
+      <div class="overview-card">
+        <span class="ov-icon">📋</span>
+        <div class="ov-title">Documented Information</div>
+        <p class="ov-text">Standardised requirement that key EMS records be "available as documented information" brings greater traceability and auditability across all clauses.</p>
+      </div>
+      <div class="overview-card">
+        <span class="ov-icon">🔗</span>
+        <div class="ov-title">Supply Chain Extension</div>
+        <p class="ov-text">Operational control now explicitly extends to suppliers, partners, and externally provided services — closing a major gap in environmental accountability.</p>
+      </div>
+      <div class="overview-card">
+        <span class="ov-icon">📊</span>
+        <div class="ov-title">Performance Rigour</div>
+        <p class="ov-text">Internal audits must now define objectives in addition to scope and criteria. Management reviews are restructured to drive more actionable outcomes.</p>
+      </div>
+      <div class="overview-card">
+        <span class="ov-icon">🔄</span>
+        <div class="ov-title">Continual Improvement Loop</div>
+        <p class="ov-text">Clause 10 is restructured to create an explicit link from Clause 9 findings to corrective action and improvement — making the PDCA loop more robust and auditable.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLAUSE CHANGES -->
+<section id="clauses">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">Clause-by-Clause Breakdown</span>
+      <h2 class="section-title">What Exactly Changed</h2>
+      <p class="section-desc">Seven clauses carry significant updates. Each card outlines the specific changes and your immediate action items.</p>
+    </div>
+
+    <div class="clauses-grid">
+
+      <!-- C4 -->
+      <div class="clause-card">
+        <div class="clause-header">
+          <span class="clause-num">CLAUSE 4</span>
+          <span class="clause-name">Context of the Organisation</span>
+        </div>
+        <div class="clause-body">
+          <ul class="change-list">
+            <li>Environmental conditions — climate change, pollution, biodiversity — must be <strong>explicitly considered</strong>, not implied</li>
+            <li>EMS scope must now reflect a <strong>lifecycle approach</strong> (upstream and downstream)</li>
+            <li>Key documents must be <strong>"available as documented information"</strong> — a new mandatory traceability requirement</li>
+          </ul>
+          <div class="action-box">
+            <span class="action-label">Your Action</span>
+            <span class="action-text">Update context analysis, revise stakeholder maps, and redefine EMS scope to include full lifecycle boundaries.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- C5 -->
+      <div class="clause-card">
+        <div class="clause-header">
+          <span class="clause-num">CLAUSE 5</span>
+          <span class="clause-name">Leadership & Commitment</span>
+        </div>
+        <div class="clause-body">
+          <ul class="change-list">
+            <li>Terminology updated: <strong>"meet compliance obligations"</strong> replaces the older "fulfil" — sharpening the legal accountability language</li>
+            <li>Greater emphasis on <strong>conserving natural resources</strong> and ecosystem protection in leadership commitments</li>
+            <li>Environmental policy must visibly reflect the expanded environmental agenda</li>
+          </ul>
+          <div class="action-box">
+            <span class="action-label">Your Action</span>
+            <span class="action-text">Revise the environmental policy, brief the executive team on new obligations, and ensure documented leadership commitment to conservation goals.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- C6 -->
+      <div class="clause-card">
+        <div class="clause-header">
+          <span class="clause-num">CLAUSE 6</span>
+          <span class="clause-name">Planning</span>
+        </div>
+        <div class="clause-body">
+          <ul class="change-list">
+            <li><strong>Clause 6.3 (NEW)</strong> <span class="new-tag">New</span> — Requires a structured, documented approach to EMS-related change management</li>
+            <li>Emergency situations now <strong>separated from abnormal operations</strong> for clearer response protocols</li>
+            <li>Planning split into two sub-clauses: <strong>6.1.4</strong> (identify risks & opportunities) and <strong>6.1.5</strong> (plan actions accordingly)</li>
+          </ul>
+          <div class="action-box">
+            <span class="action-label">Your Action</span>
+            <span class="action-text">Refresh risk registers, update aspect-impact evaluations, create a formal change management procedure, and revise planning documentation.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- C7 -->
+      <div class="clause-card">
+        <div class="clause-header">
+          <span class="clause-num">CLAUSE 7</span>
+          <span class="clause-name">Support</span>
+        </div>
+        <div class="clause-body">
+          <ul class="change-list">
+            <li>Terminology standardised: all EMS records must be <strong>"available as documented information"</strong> across the board</li>
+            <li>Communication requirement enhanced — must now <strong>empower employees</strong> to actively contribute to continual improvement, not merely inform them</li>
+            <li>Competency and awareness requirements tightened with clearer links to environmental performance</li>
+          </ul>
+          <div class="action-box">
+            <span class="action-label">Your Action</span>
+            <span class="action-text">Review internal communication strategies, update training programmes to enable two-way employee engagement on environmental goals.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- C8 -->
+      <div class="clause-card">
+        <div class="clause-header">
+          <span class="clause-num">CLAUSE 8</span>
+          <span class="clause-name">Operations</span>
+        </div>
+        <div class="clause-body">
+          <ul class="change-list">
+            <li><strong>"Outsourced processes"</strong> now formally referred to as <strong>"externally provided processes, products or services"</strong> — broadening scope</li>
+            <li>Operational control <strong>must extend to suppliers and partners</strong>, including environmental criteria in procurement</li>
+            <li>Emergency preparedness requirements must now <strong>align with risk planning</strong> under Clause 6.1.2</li>
+          </ul>
+          <div class="action-box">
+            <span class="action-label">Your Action</span>
+            <span class="action-text">Strengthen supplier environmental criteria, update procurement contracts, and align emergency response plans with risk-based planning.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- C9 -->
+      <div class="clause-card">
+        <div class="clause-header">
+          <span class="clause-num">CLAUSE 9</span>
+          <span class="clause-name">Performance Evaluation</span>
+        </div>
+        <div class="clause-body">
+          <ul class="change-list">
+            <li><strong>Explicit requirement</strong> to evaluate both environmental performance AND EMS effectiveness — not just compliance</li>
+            <li>Internal audits must now define <strong>objectives</strong> in addition to scope and criteria — raising audit rigour</li>
+            <li>Management reviews restructured into <strong>three sub-clauses</strong>: inputs, process, and results — forcing structured outcomes</li>
+          </ul>
+          <div class="action-box">
+            <span class="action-label">Your Action</span>
+            <span class="action-text">Update audit programmes to include defined objectives, revise management review agendas to follow the new three-part structure.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- C10 -->
+      <div class="clause-card" style="grid-column: span 2;" id="c10">
+        <div class="clause-header">
+          <span class="clause-num">CLAUSE 10</span>
+          <span class="clause-name">Improvement</span>
+        </div>
+        <div class="clause-body">
+          <ul class="change-list" style="columns: 2; gap: 24px;">
+            <li><strong>Clause 10.1 removed</strong> — its content integrated into 10.2 and 10.3, creating a more cohesive improvement structure</li>
+            <li>More structured approach to <strong>nonconformity and corrective action</strong> — with clearer timelines and evidence requirements</li>
+            <li>Explicit linkage between <strong>Clause 9 findings and continual improvement</strong> — closing the audit-to-action loop</li>
+            <li>Root cause analysis is now a <strong>formal, documented requirement</strong> rather than implied good practice</li>
+          </ul>
+          <div class="action-box">
+            <span class="action-label">Your Action</span>
+            <span class="action-text">Strengthen root cause analysis processes, link corrective actions directly to audit findings, and update improvement tracking documentation to align with the new structure.</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- IMPLEMENTATION -->
+<section id="implementation">
+  <div class="impl-section">
+    <div class="impl-container">
+      <div class="section-header" style="padding-top: 0;">
+        <span class="section-eyebrow">Roadmap</span>
+        <h2 class="section-title">How to Implement the Changes</h2>
+        <p class="section-desc">A phased approach ensures existing certifications remain intact while systematically building compliance with the 2026 requirements.</p>
+      </div>
+
+      <div class="impl-timeline">
+
+        <div class="timeline-step">
+          <div class="step-duration">Month 1–2</div>
+          <div class="step-phase"><span class="step-phase-num">1</span>GAP ASSESSMENT</div>
+          <div class="step-title">Understand Where You Stand</div>
+          <p class="step-desc">Compare your current EMS documentation against each updated clause. Map every gap against the new requirements for context, lifecycle scope, change management, and supplier controls. Prioritise by audit risk and implementation effort.</p>
+          <div class="step-tasks">
+            <span class="task-chip">🗂 Clause-by-clause gap matrix</span>
+            <span class="task-chip">📍 Scope boundary review</span>
+            <span class="task-chip">🧭 Stakeholder map update</span>
+            <span class="task-chip">📝 Documented information audit</span>
+            <span class="task-chip">⚡ Risk prioritisation</span>
+          </div>
+        </div>
+
+        <div class="timeline-step">
+          <div class="step-duration">Month 2–4</div>
+          <div class="step-phase"><span class="step-phase-num">2</span>POLICY & PLANNING UPDATE</div>
+          <div class="step-title">Revise Core Documents</div>
+          <p class="step-desc">Update the environmental policy to reflect natural resource conservation commitments. Create the new Clause 6.3 change management procedure. Refresh aspect-impact evaluations to include climate, biodiversity and lifecycle considerations. Split and revise planning sub-clauses.</p>
+          <div class="step-tasks">
+            <span class="task-chip">📃 Environmental Policy revision</span>
+            <span class="task-chip">🆕 Clause 6.3 procedure creation</span>
+            <span class="task-chip">🔍 Aspect-Impact re-evaluation</span>
+            <span class="task-chip">📊 Updated risk register</span>
+            <span class="task-chip">🌿 Biodiversity & climate criteria</span>
+          </div>
+        </div>
+
+        <div class="timeline-step">
+          <div class="step-duration">Month 3–5</div>
+          <div class="step-phase"><span class="step-phase-num">3</span>OPERATIONAL & SUPPLY CHAIN CONTROLS</div>
+          <div class="step-title">Extend Controls Beyond Your Fence</div>
+          <p class="step-desc">Embed environmental criteria into procurement processes and supplier contracts. Differentiate emergency situations from abnormal operations in procedures. Align emergency preparedness plans with your Clause 6.1.2 risk outputs. Conduct supplier environmental assessments for critical vendors.</p>
+          <div class="step-tasks">
+            <span class="task-chip">🚚 Supplier environmental criteria</span>
+            <span class="task-chip">📋 Procurement clause updates</span>
+            <span class="task-chip">🚨 Emergency plan revision</span>
+            <span class="task-chip">🔗 6.1.2 risk alignment</span>
+            <span class="task-chip">🤝 Vendor environmental assessment</span>
+          </div>
+        </div>
+
+        <div class="timeline-step">
+          <div class="step-duration">Month 4–6</div>
+          <div class="step-phase"><span class="step-phase-num">4</span>TRAINING & COMMUNICATION</div>
+          <div class="step-title">Build Internal Capability</div>
+          <p class="step-desc">Deliver training to all relevant staff on the updated requirements. Revamp internal communication to be two-way and empowerment-focused rather than top-down information delivery. Ensure competency records are maintained as documented information.</p>
+          <div class="step-tasks">
+            <span class="task-chip">🎓 ISO 14001:2026 awareness training</span>
+            <span class="task-chip">💬 Two-way comms channels</span>
+            <span class="task-chip">📁 Competency records update</span>
+            <span class="task-chip">👥 Leadership briefing</span>
+            <span class="task-chip">🏭 Operator-level toolbox talks</span>
+          </div>
+        </div>
+
+        <div class="timeline-step">
+          <div class="step-duration">Month 5–7</div>
+          <div class="step-phase"><span class="step-phase-num">5</span>AUDIT & PERFORMANCE EVALUATION</div>
+          <div class="step-title">Upgrade How You Measure</div>
+          <p class="step-desc">Update internal audit programmes with defined objectives for each audit. Restructure management review agenda to align with the new inputs-process-results format. Establish KPIs that measure EMS effectiveness (not just compliance). Link audit findings directly into the corrective action and improvement processes.</p>
+          <div class="step-tasks">
+            <span class="task-chip">🔎 Audit objective definition</span>
+            <span class="task-chip">📅 Management review redesign</span>
+            <span class="task-chip">📈 EMS effectiveness KPIs</span>
+            <span class="task-chip">🔗 Audit-to-action linkage</span>
+            <span class="task-chip">📊 Performance dashboards</span>
+          </div>
+        </div>
+
+        <div class="timeline-step">
+          <div class="step-duration">Month 7–9</div>
+          <div class="step-phase"><span class="step-phase-num">6</span>INTERNAL TRANSITION AUDIT</div>
+          <div class="step-title">Verify Readiness Before External Audit</div>
+          <p class="step-desc">Conduct a full internal audit against ISO 14001:2026 requirements. Use the results to close remaining gaps. Perform a management review under the new structure. Engage your certification body to plan the transition audit timeline.</p>
+          <div class="step-tasks">
+            <span class="task-chip">✅ Full internal audit vs 2026</span>
+            <span class="task-chip">📋 Corrective action closure</span>
+            <span class="task-chip">🏢 Certification body engagement</span>
+            <span class="task-chip">📝 Transition readiness report</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GAP ANALYSIS TABLE -->
+<section id="gap">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">Readiness Checklist</span>
+      <h2 class="section-title">Gap Analysis Framework</h2>
+      <p class="section-desc">Use this table as a starting point for your internal gap assessment. Rate each item and assign ownership.</p>
+    </div>
+
+    <table class="gap-table">
+      <thead>
+        <tr>
+          <th>Clause</th>
+          <th>New Requirement</th>
+          <th>Common Gap</th>
+          <th>Priority</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>4.1 / 4.2</strong></td>
+          <td>Climate, biodiversity & pollution explicitly in context analysis</td>
+          <td>Context analysis only covers regulatory and market issues</td>
+          <td><span class="priority-badge p-high">High</span></td>
+        </tr>
+        <tr>
+          <td><strong>4.3</strong></td>
+          <td>EMS scope reflects lifecycle approach</td>
+          <td>Scope limited to direct site operations</td>
+          <td><span class="priority-badge p-high">High</span></td>
+        </tr>
+        <tr>
+          <td><strong>5.2</strong></td>
+          <td>Policy includes natural resource conservation commitment</td>
+          <td>Policy uses older "fulfill" language; no biodiversity commitment</td>
+          <td><span class="priority-badge p-med">Medium</span></td>
+        </tr>
+        <tr>
+          <td><strong>6.1.4 / 6.1.5</strong></td>
+          <td>Planning split into separate risk identification and action planning</td>
+          <td>Combined into single planning clause with no clear sub-structure</td>
+          <td><span class="priority-badge p-med">Medium</span></td>
+        </tr>
+        <tr>
+          <td><strong>6.3 (NEW)</strong></td>
+          <td>Documented change management procedure for EMS changes</td>
+          <td>No formal change management process exists</td>
+          <td><span class="priority-badge p-high">High</span></td>
+        </tr>
+        <tr>
+          <td><strong>7.4</strong></td>
+          <td>Communication empowers employees to drive improvement</td>
+          <td>Communication is one-way, top-down information sharing</td>
+          <td><span class="priority-badge p-med">Medium</span></td>
+        </tr>
+        <tr>
+          <td><strong>8.1</strong></td>
+          <td>Operational controls extend to suppliers and partners</td>
+          <td>Supplier environmental controls absent or inconsistent</td>
+          <td><span class="priority-badge p-high">High</span></td>
+        </tr>
+        <tr>
+          <td><strong>8.2</strong></td>
+          <td>Emergency plans aligned with 6.1.2 risk outputs</td>
+          <td>Emergency and abnormal operations not differentiated</td>
+          <td><span class="priority-badge p-med">Medium</span></td>
+        </tr>
+        <tr>
+          <td><strong>9.2</strong></td>
+          <td>Audit objectives defined in addition to scope and criteria</td>
+          <td>Audit plans only define scope and criteria</td>
+          <td><span class="priority-badge p-med">Medium</span></td>
+        </tr>
+        <tr>
+          <td><strong>9.3</strong></td>
+          <td>Management review structured as inputs / process / results</td>
+          <td>Unstructured management review agenda with no output tracking</td>
+          <td><span class="priority-badge p-med">Medium</span></td>
+        </tr>
+        <tr>
+          <td><strong>10.2 / 10.3</strong></td>
+          <td>Root cause analysis documented; clear link from Cl.9 to improvement</td>
+          <td>NCRs closed without formal root cause analysis documentation</td>
+          <td><span class="priority-badge p-low">Lower</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- TOOLS & METHODS -->
+<section id="tools">
+  <div class="impl-section" style="margin-top: 60px;">
+    <div class="impl-container">
+      <div class="section-header" style="padding-top: 0;">
+        <span class="section-eyebrow">Methods & Frameworks</span>
+        <h2 class="section-title">Tools to Support Your Transition</h2>
+        <p class="section-desc">These methodologies add rigour and efficiency to your ISO 14001:2026 implementation effort.</p>
+      </div>
+      <div class="tools-grid">
+        <div class="tool-card">
+          <span class="tool-icon">🔍</span>
+          <div class="tool-name">PESTLE Analysis</div>
+          <p class="tool-desc">Ideal for Clause 4 context updates. Adds environmental/ecological axis covering climate, biodiversity, and resource scarcity.</p>
+        </div>
+        <div class="tool-card">
+          <span class="tool-icon">⚖️</span>
+          <div class="tool-name">Legal Register Review</div>
+          <p class="tool-desc">Updated compliance obligations require a full refresh of your legal register with new climate and biodiversity regulations.</p>
+        </div>
+        <div class="tool-card">
+          <span class="tool-icon">🗺️</span>
+          <div class="tool-name">Lifecycle Assessment (LCA)</div>
+          <p class="tool-desc">Required thinking for Clause 4.3 scope. Use simplified LCA screening to map upstream and downstream environmental hotspots.</p>
+        </div>
+        <div class="tool-card">
+          <span class="tool-icon">📉</span>
+          <div class="tool-name">Bow-Tie Risk Analysis</div>
+          <p class="tool-desc">Powerful for Clause 6 planning — maps causes, preventive controls, events, and recovery controls for environmental risks.</p>
+        </div>
+        <div class="tool-card">
+          <span class="tool-icon">🏭</span>
+          <div class="tool-name">Supplier ESG Scorecard</div>
+          <p class="tool-desc">Clause 8 compliance tool. Assess suppliers against defined environmental criteria with a tiered scoring system.</p>
+        </div>
+        <div class="tool-card">
+          <span class="tool-icon">📊</span>
+          <div class="tool-name">EMS Effectiveness Dashboard</div>
+          <p class="tool-desc">Build KPI dashboards to track environmental performance and EMS effectiveness — directly satisfying Clause 9.1 requirements.</p>
+        </div>
+        <div class="tool-card">
+          <span class="tool-icon">🌳</span>
+          <div class="tool-name">Root Cause Analysis (5-Why / Fishbone)</div>
+          <p class="tool-desc">Now formally required for Clause 10 NCRs. Structured RCA templates help document and track root causes and actions.</p>
+        </div>
+        <div class="tool-card">
+          <span class="tool-icon">🔄</span>
+          <div class="tool-name">PDCA Integration Mapping</div>
+          <p class="tool-desc">Map your entire EMS against the updated PDCA cycle to ensure Clauses 9 and 10 are tightly linked in practice.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BUSINESS VALUE -->
+<section id="value">
+  <div class="value-section">
+    <div class="value-container">
+      <div class="section-header" style="padding-top: 0; border-bottom-color: rgba(255,255,255,0.1);">
+        <span class="section-eyebrow" style="color: var(--sage);">Why It Matters</span>
+        <h2 class="section-title" style="color: #fff;">Business Value of Transition</h2>
+        <p class="section-desc" style="color: rgba(255,255,255,0.6);">ISO 14001:2026 compliance is not just a regulatory checkbox — it drives measurable business outcomes and stakeholder confidence.</p>
+      </div>
+      <div class="value-grid">
+        <div class="value-card">
+          <div class="value-num">↑</div>
+          <div class="value-title">Supply Chain Trust</div>
+          <p class="value-text">Extended supplier controls signal environmental responsibility across your full value chain — a growing procurement criterion for major buyers.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-num">⚡</div>
+          <div class="value-title">Climate Risk Readiness</div>
+          <p class="value-text">Explicitly addressing climate resilience positions your organisation ahead of incoming regulatory requirements globally.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-num">🎯</div>
+          <div class="value-title">EMS Effectiveness</div>
+          <p class="value-text">Stronger audit objectives and management review structures drive real performance gains — not just compliance paperwork.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-num">🤝</div>
+          <div class="value-title">Stakeholder Confidence</div>
+          <p class="value-text">Lifecycle thinking and documented traceability deliver the transparency that investors, regulators and communities increasingly demand.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">ISO 14001:2026</div>
+  <p class="footer-text">Community Resource · Compiled from SGS Summary of Changes · For Professional Reference · April 2026</p>
+  <p class="footer-text" style="margin-top:8px;">Always consult your certification body and the official published standard for binding guidance.</p>
+
+  <div style="margin-top: 28px; padding-top: 24px; border-top: 1px solid rgba(116,198,157,0.18); display: flex; align-items: center; justify-content: center; gap: 14px;">
+    <div style="width: 44px; height: 44px; border-radius: 50%; background: #0A66C2; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="white">
+        <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+      </svg>
+    </div>
+    <div style="text-align: left;">
+      <a href="https://www.linkedin.com/in/subramanian-shanmugam-409a4426/" target="_blank" rel="noopener noreferrer"
+         style="font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 700; color: #74c69d; text-decoration: none; display: block; letter-spacing: 0.3px; transition: color 0.2s;"
+         onmouseover="this.style.color='#d8f3dc'" onmouseout="this.style.color='#74c69d'">
+        Subramanian Shanmugam
+      </a>
+      <span style="font-family: 'DM Mono', monospace; font-size: 10px; color: rgba(255,255,255,0.35); letter-spacing: 1.5px; text-transform: uppercase;">
+        Compiled & Curated for the EMS Community
+      </span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
